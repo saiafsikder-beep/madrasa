@@ -138,11 +138,16 @@ const Main = (() => {
     if (fb && !/plugins\/video\.php/i.test(raw)) src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(raw)}&show_text=false`;
     const yt = raw.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/i);
     if (yt) src = `https://www.youtube.com/embed/${yt[1]}`;
-    const vertical = fb && /reel|height=476|width=476/i.test(raw);
-    return { src, fb, vertical, ytId: yt ? yt[1] : '' };
+    if (yt) src = `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&modestbranding=1&playsinline=1`;
+    // সাইটে রাখা ভিডিও ফাইল (যেমন videos/madrasa.mp4) – কোনো ব্রাউজারে আটকায় না
+    const file = !fb && !yt && /\.(mp4|webm|ogg|mov)(\?|$)/i.test(raw);
+    const vertical = (fb && /reel|height=476|width=476/i.test(raw)) || (yt && /shorts\//i.test(raw));
+    return { src, fb, file, vertical, ytId: yt ? yt[1] : '' };
   };
-  const withAutoplay = (v) => v.src + (v.src.includes('?') ? '&' : '?') + (v.fb ? 'autoplay=true' : 'autoplay=1');
-  const iframeTag = (src) => `<iframe src="${esc(src)}" loading="lazy" scrolling="no" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  const withAutoplay = (v) => (v.file ? v.src : v.src + (v.src.includes('?') ? '&' : '?') + (v.fb ? 'autoplay=true' : 'autoplay=1'));
+  const mediaTag = (v, autoplay = false) => (v.file
+    ? `<video src="${esc(v.src)}" controls playsinline preload="metadata" ${autoplay ? 'autoplay' : ''}></video>`
+    : `<iframe src="${esc(autoplay ? withAutoplay(v) : v.src)}" scrolling="no" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>`);
 
   const video = () => {
     const m = $('#videoModal'), v = videoInfo();
@@ -150,15 +155,15 @@ const Main = (() => {
     $$('[data-video-embed]').forEach((box) => {
       if (!v) { box.closest('section')?.remove(); return; }
       box.classList.toggle('is-vertical', v.vertical);
-      box.innerHTML = iframeTag(v.src);
+      box.innerHTML = mediaTag(v);
     });
     // যেকোনো ভিডিও বড় করে চালানো
     const openVideo = (vid) => {
-      $('iframe', m)?.remove();
+      $$('iframe, video', m).forEach((x) => x.remove());
       if (vid) {
         $('.video-modal__placeholder', m)?.remove();
         $('.video-modal__box', m).classList.toggle('is-vertical', vid.vertical);
-        $('.video-modal__box', m).insertAdjacentHTML('beforeend', iframeTag(withAutoplay(vid)));
+        $('.video-modal__box', m).insertAdjacentHTML('beforeend', mediaTag(vid, true));
       }
       m.classList.add('show');
     };
@@ -187,7 +192,7 @@ const Main = (() => {
         if (c) openVideo(list[parseInt(c.dataset.vindex, 10)].info);
       });
     });
-    const close = () => { m.classList.remove('show'); $('iframe', m)?.remove(); };
+    const close = () => { m.classList.remove('show'); $$('iframe, video', m).forEach((x) => x.remove()); };
     $('#videoClose')?.addEventListener('click', close);
     m?.addEventListener('click', (e) => { if (e.target === m) close(); });
   };
