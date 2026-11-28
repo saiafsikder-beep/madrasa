@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বিভাগসমূহ – দ্যা হলি কুরআন মডেল মাদরাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
+</head>
+<body data-page="classesPage">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ============ ব্যানার ============ -->
+    <section class="page-banner" data-decor="lanterns stars letters clouds">
+      <div class="container">
+        <h1 class="reveal" data-anim="up" data-text="classesPage.banner.title"></h1>
+        <p class="reveal" data-anim="up" data-delay="100" data-text="classesPage.banner.text"></p>
+        <ul class="breadcrumb reveal" data-anim="up" data-delay="200"><li><a href="index.html">হোম</a></li><li data-text="classesPage.banner.title"></li></ul>
+      </div>
+      <div data-decor="clouddivider"></div>
+    </section>
+
+    <!-- ============ বিভাগ (হেলানো কার্ড) ============ -->
+    <section class="section depts" data-decor="geo">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="home.departments.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.departments.title"></h2>
+          <div class="wave-line"></div>
+        </div>
+        <div class="depts__grid" data-list="home.departments.items">
+          <template>
+            <article class="tilt-card reveal" data-anim="up">
+              <div class="tilt-card__shape">
+                <div class="tilt-card__img" data-f-img="image" data-f-art="art"></div>
+                <h3 data-f="title"></h3>
+                <p data-f="text"></p>
+              </div>
+              <span class="tilt-card__icon" data-f-attr="data-line-icon:art"></span>
+              <a href="contact.html" class="btn btn--pink btn--sm tilt-card__btn">ভর্তি তথ্য</a>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ সব প্রোগ্রাম ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="classesPage.listHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="classesPage.listHead.title"></h2>
+          <div class="wave-line"></div>
+        </div>
+        <div class="classes__grid" data-list="classes">
+          <template>
+            <article class="class-card reveal" data-anim="up" data-f-var="c:color">
+              <div class="class-card__top"><span class="class-card__emoji" data-f="icon"></span><span class="class-card__price"><span data-f="fee"></span><small data-f="per"></small></span></div>
+              <h3 data-f="title"></h3>
+              <p data-f="text"></p>
+              <ul class="class-card__meta"><li><b>বয়স</b><span data-f="age"></span></li><li><b>আসন</b><span data-f="seats"></span></li><li><b>ধরন</b><span data-f="type"></span></li></ul>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ দৈনিক রুটিন ============ -->
+    <section class="section schedule" data-decor="lettersDark">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="classesPage.scheduleHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="classesPage.scheduleHead.title"></h2>
+        </div>
+        <div class="schedule__list" data-list="classesPage.schedule">
+          <template>
+            <div class="sch-row reveal" data-anim="left" data-f-var="c:color">
+              <div class="sch-row__time" data-f="time"></div>
+              <div><h3 data-f="title"></h3><p data-f="text"></p></div>
+              <div class="sch-row__emoji" data-f="icon"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ভর্তি প্রক্রিয়া ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="classesPage.stepsHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="classesPage.stepsHead.title"></h2>
+        </div>
+        <div class="steps__grid" data-list="classesPage.steps">
+          <template>
+            <div class="step reveal" data-anim="up">
+              <div class="step__num" data-f-var="c:color" data-f-index></div>
+              <h3 data-f="title"></h3>
+              <p data-f="text"></p>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ কাগজপত্র ============ -->
+    <section class="section docs">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="classesPage.documentsHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="classesPage.documentsHead.title"></h2>
+        </div>
+        <ul class="docs__list" data-list="classesPage.documents">
+          <template><li class="reveal" data-anim="up" data-f="."></li></template>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ প্রশ্ন-উত্তর ============ -->
+    <section class="section faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="classesPage.faqHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="classesPage.faqHead.title"></h2>
+        </div>
+        <div class="faq__list" data-list="classesPage.faq">
+          <template>
+            <div class="faq-item reveal" data-anim="up">
+              <button class="faq-item__q" type="button" data-f="q"></button>
+              <div class="faq-item__a"><p data-f="a"></p></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta__box reveal" data-anim="zoom" data-decor="lanterns stars">
+          <h2 data-text="home.cta.title"></h2>
+          <p data-text="home.cta.text"></p>
+          <div class="cta__btns">
+            <a class="btn btn--orange" data-attr="href:home.cta.button1.link" data-text="home.cta.button1.label"></a>
+            <a class="btn btn--light" data-attr="href:home.cta.button2.link" data-text="home.cta.button2.label"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>যোগাযোগ – দ্যা হলি কুরআন মডেল মাদরাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
+</head>
+<body data-page="contactPage">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner" data-decor="lanterns stars letters clouds">
+      <div class="container">
+        <h1 class="reveal" data-anim="up" data-text="contactPage.banner.title"></h1>
+        <p class="reveal" data-anim="up" data-delay="100" data-text="contactPage.banner.text"></p>
+        <ul class="breadcrumb reveal" data-anim="up" data-delay="200"><li><a href="index.html">হোম</a></li><li data-text="contactPage.banner.title"></li></ul>
+      </div>
+      <div data-decor="clouddivider"></div>
+    </section>
+
+    <!-- ============ তথ্য কার্ড ============ -->
+    <section class="section">
+      <div class="container info__grid" data-list="contactPage.cards">
+        <template>
+          <div class="info-card reveal" data-anim="up" data-f-var="c:color">
+            <div class="info-card__icon" data-f="icon"></div>
+            <h3 data-f="title"></h3>
+            <p data-f="text"></p>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ ফর্ম + অফিস সময় ============ -->
+    <section class="section contact-wrap" data-decor="lettersDark">
+      <div class="container contact__inner">
+        <form class="contact-form reveal" data-anim="left" id="contactForm" novalidate>
+          <h2 data-text="contactPage.form.title"></h2>
+          <p data-text="contactPage.form.text"></p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name" data-text="contactPage.form.nameLabel"></label>
+              <input id="f-name" name="name" required data-attr="placeholder:contactPage.form.namePlaceholder" />
+              <small></small>
+            </div>
+            <div class="field">
+              <label for="f-phone" data-text="contactPage.form.phoneLabel"></label>
+              <input id="f-phone" name="phone" type="tel" required data-attr="placeholder:contactPage.form.phonePlaceholder" />
+              <small></small>
+            </div>
+            <div class="field">
+              <label for="f-email" data-text="contactPage.form.emailLabel"></label>
+              <input id="f-email" name="email" type="email" data-attr="placeholder:contactPage.form.emailPlaceholder" />
+              <small></small>
+            </div>
+            <div class="field">
+              <label for="f-class" data-text="contactPage.form.classLabel"></label>
+              <select id="f-class" name="department" data-options="contactPage.form.classOptions"></select>
+            </div>
+            <div class="field full">
+              <label for="f-msg" data-text="contactPage.form.messageLabel"></label>
+              <textarea id="f-msg" name="message" required data-attr="placeholder:contactPage.form.messagePlaceholder"></textarea>
+              <small></small>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--pink" style="margin-top:22px" data-text="contactPage.form.button"></button>
+          <div class="form-msg" role="status"></div>
+        </form>
+
+        <aside class="hours reveal" data-anim="right" data-decor="stars">
+          <h3 data-text="contactPage.hoursTitle"></h3>
+          <ul data-list="contactPage.hours"><template><li><span data-f="day"></span><span data-f="time"></span></li></template></ul>
+          <div class="hours__note" data-text="contactPage.hoursNote"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ ম্যাপ ============ -->
+    <section class="map">
+      <iframe title="ম্যাপ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-map></iframe>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ম্যাপের ঠিকানা content.js এর site.mapSearch থেকে আসে
+    document.addEventListener('DOMContentLoaded', () => {
+      const q = encodeURIComponent(window.SITE.site.mapSearch || '');
+      document.querySelector('[data-map]').src = 'https://www.google.com/maps?q=' + q + '&output=embed';
+    });
+  </script>
+</body>
+</html>

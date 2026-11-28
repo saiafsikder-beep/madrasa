@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দ্যা হলি কুরআন মডেল মাদরাসা, রাজিবপুর</title>
+  <meta name="description" content="দ্যা হলি কুরআন মডেল মাদরাসা, রাজিবপুর – মক্তব, হিফজুল কুরআন, প্লে থেকে ৫ম শ্রেণি। ঈমান, জ্ঞান ও চরিত্র গঠন।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
+</head>
+<body data-page="home">
+  <!-- উপরের বার আর মেনু এখানে নিজে থেকে বসবে (js/layout.js) -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ============ হিরো ============ -->
+    <section class="hero" data-decor="lanterns stars letters clouds">
+      <div class="container">
+        <div class="hero__bismillah reveal" data-anim="zoom" data-text="home.hero.bismillah"></div>
+        <div class="hero__inner">
+          <div class="hero__content">
+            <span class="tag reveal" data-anim="up" data-text="home.hero.tag"></span>
+            <h1 class="reveal" data-anim="up" data-delay="100" data-text="home.hero.title"></h1>
+            <p class="reveal" data-anim="up" data-delay="200" data-text="home.hero.text"></p>
+            <div class="hero__btns reveal" data-anim="up" data-delay="300">
+              <a class="btn btn--pink" data-attr="href:home.hero.button.link" data-text="home.hero.button.label"></a>
+              <a href="#" class="play-btn" data-video>
+                <span class="play-btn__icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+                <span data-text="home.hero.videoButton"></span>
+              </a>
+            </div>
+          </div>
+          <div class="hero__visual reveal" data-anim="zoom" data-delay="200">
+            <div class="hero__art" data-img="home.hero.image" data-art="quranRehal" aria-label="কুরআন"></div>
+            <div class="hero__badge hero__badge--1">
+              <span class="badge-icon" data-text="home.hero.badge1.icon"></span>
+              <div><b data-text="home.hero.badge1.number"></b><small data-text="home.hero.badge1.text"></small></div>
+            </div>
+            <div class="hero__badge hero__badge--2">
+              <span class="badge-icon" data-text="home.hero.badge2.icon"></span>
+              <div><b data-text="home.hero.badge2.number"></b><small data-text="home.hero.badge2.text"></small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-decor="clouddivider"></div>
+    </section>
+
+    <!-- ============ চলমান পট্টি ============ -->
+    <div class="marquee">
+      <div class="marquee__track" data-list="site.programs">
+        <template><span class="marquee__item" data-f="."></span></template>
+      </div>
+    </div>
+
+    <!-- ============ তিনটি বৈশিষ্ট্য ============ -->
+    <section class="section features">
+      <div class="container">
+        <div class="features__grid" data-list="home.features">
+          <template>
+            <div class="feature-card reveal" data-anim="up" data-f-var="c:color">
+              <div class="feature-card__icon" data-f="icon"></div>
+              <h3 data-f="title"></h3>
+              <p data-f="text"></p>
+              <a class="link-more" data-f-attr="href:link" data-f="linkLabel"></a>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ পরিচিতি (ব্লব ফ্রেম) ============ -->
+    <section class="section about" data-decor="rocket">
+      <div class="container about__inner">
+        <div class="about__visual reveal" data-anim="left">
+          <svg class="blob-star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 61,27 88,16 75,42 98,58 70,63 72,92 50,74 28,92 30,63 2,58 25,42 12,16 39,27" fill="#a9d3dc"/><circle cx="50" cy="50" r="12" fill="#fff" opacity=".6"/></svg>
+          <span class="blob-dot d1"></span><span class="blob-dot d2"></span>
+          <svg class="blob-frame__outline" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50,14 C62,3 86,0 95,20 C103,38 92,55 83,70 C72,90 60,100 42,98 C20,96 2,82 2,58 C2,36 12,15 30,11 C40,9 45,17 50,14Z" fill="none" stroke="#d4891a" stroke-width="5" stroke-linejoin="round"/>
+          </svg>
+          <div class="blob-frame__img" data-img="home.about.image1" data-art="mosque" aria-label="মাদরাসা"></div>
+          <div class="about__years"><b class="counter" data-text="home.about.years"></b><span data-text="home.about.yearsText"></span></div>
+        </div>
+        <div class="about__content">
+          <span class="tag reveal" data-anim="up" data-text="home.about.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.about.title"></h2>
+          <p class="reveal" data-anim="up" data-delay="200" data-text="home.about.text"></p>
+          <ul class="checklist reveal" data-anim="up" data-delay="300" data-list="home.about.points">
+            <template><li data-f="."></li></template>
+          </ul>
+          <a class="btn btn--pink reveal" data-anim="up" data-delay="400" data-attr="href:home.about.button.link" data-text="home.about.button.label"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ভিডিও (content.js এর settings.videoUrl থেকে আসে) ============ -->
+    <section class="section video-sec" data-decor="stars letters">
+      <div class="container video-sec__inner">
+        <div class="video-sec__content">
+          <span class="tag reveal" data-anim="up" data-text="home.video.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.video.title"></h2>
+          <p class="reveal" data-anim="up" data-delay="200" data-text="home.video.text"></p>
+          <ul class="checklist reveal" data-anim="up" data-delay="300" data-list="home.video.points"><template><li data-f="."></li></template></ul>
+          <div class="video-sec__btns reveal" data-anim="up" data-delay="400">
+            <a class="btn btn--orange" data-attr="href:home.video.button.link" data-text="home.video.button.label"></a>
+            <a class="btn btn--light" data-attr="href:home.video.moreButton.link" data-text="home.video.moreButton.label"></a>
+          </div>
+        </div>
+        <div class="video-sec__media reveal" data-anim="zoom" data-delay="200">
+          <div class="video-frame" data-video-embed></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ বিভাগ (হেলানো কার্ড) ============ -->
+    <section class="section depts" data-decor="geo">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="home.departments.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.departments.title"></h2>
+          <div class="wave-line"></div>
+        </div>
+        <div class="depts__grid" data-list="home.departments.items">
+          <template>
+            <article class="tilt-card reveal" data-anim="up">
+              <div class="tilt-card__shape">
+                <div class="tilt-card__img" data-f-img="image" data-f-art="art"></div>
+                <h3 data-f="title"></h3>
+                <p data-f="text"></p>
+              </div>
+              <span class="tilt-card__icon" data-f-attr="data-line-icon:art"></span>
+              <a href="classes.html" class="btn btn--pink btn--sm tilt-card__btn" data-f="button"></a>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ পরিসংখ্যান ============ -->
+    <section class="stats" data-decor="letters stars">
+      <div class="container stats__grid" data-list="home.stats">
+        <template>
+          <div class="stat reveal" data-anim="zoom">
+            <div class="stat__icon" data-f="icon"></div>
+            <b><span class="counter" data-f="number"></span><span data-f="suffix"></span></b>
+            <span data-f="label"></span>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ নামাজের সময় + আজকের আয়াত ============ -->
+    <section class="section prayer">
+      <div class="container prayer__inner">
+        <div class="prayer-card reveal" data-anim="left" data-decor="geo">
+          <span class="tag" data-text="home.prayer.tag"></span>
+          <h2 data-text="home.prayer.title"></h2>
+          <div class="prayer__grid" data-list="home.prayer.times">
+            <template><div class="prayer-time reveal" data-anim="zoom"><span data-f="name"></span><b data-f="time"></b></div></template>
+          </div>
+          <small data-text="home.prayer.note"></small>
+        </div>
+        <div class="ayah-card reveal" data-anim="right" data-decor="stars">
+          <span class="tag" data-text="home.ayah.tag"></span>
+          <div class="ayah-card__ar" data-text="home.ayah.arabic"></div>
+          <p class="ayah-card__bn" data-text="home.ayah.meaning"></p>
+          <div class="ayah-card__ref" data-text="home.ayah.ref"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ জনপ্রিয় প্রোগ্রাম ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up">জনপ্রিয় প্রোগ্রাম</span>
+          <h2 class="reveal" data-anim="up" data-delay="100">আমাদের <span class="hl-pink">শিক্ষা কার্যক্রম</span></h2>
+          <div class="wave-line"></div>
+        </div>
+        <div class="classes__grid" data-list="classes" data-limit="3">
+          <template>
+            <article class="class-card reveal" data-anim="up" data-f-var="c:color">
+              <div class="class-card__top"><span class="class-card__emoji" data-f="icon"></span><span class="class-card__price"><span data-f="fee"></span><small data-f="per"></small></span></div>
+              <h3 data-f="title"></h3>
+              <p data-f="text"></p>
+              <ul class="class-card__meta"><li><b>বয়স</b><span data-f="age"></span></li><li><b>আসন</b><span data-f="seats"></span></li><li><b>ধরন</b><span data-f="type"></span></li></ul>
+            </article>
+          </template>
+        </div>
+        <div style="text-align:center;margin-top:44px"><a href="classes.html" class="btn btn--orange">সব বিভাগ দেখুন</a></div>
+      </div>
+    </section>
+
+    <!-- ============ সুযোগ-সুবিধা ============ -->
+    <section class="section fac">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="home.facilitiesHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.facilitiesHead.title"></h2>
+        </div>
+        <div class="fac__grid" data-list="home.facilities">
+          <template>
+            <div class="fac-item reveal" data-anim="up" data-f-var="c:color">
+              <div class="fac-item__icon" data-f="icon"></div>
+              <div><h3 data-f="title"></h3><p data-f="text"></p></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ মসজিদের দৃশ্য ============ -->
+    <section class="skyline" data-skyline aria-hidden="true"></section>
+
+    <!-- ============ শিক্ষক ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="home.teachersHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.teachersHead.title"></h2>
+          <p class="reveal" data-anim="up" data-delay="150" data-text="home.teachersHead.text"></p>
+        </div>
+        <div class="teachers__grid" data-teachers data-limit="4"></div>
+        <div style="text-align:center;margin-top:44px"><a href="teachers.html" class="btn btn--orange">সব শিক্ষক দেখুন</a></div>
+      </div>
+    </section>
+
+    <!-- ============ অভিভাবকদের মতামত ============ -->
+    <section class="section" style="background:var(--cream-2)">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="home.testimonialsHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.testimonialsHead.title"></h2>
+        </div>
+        <div class="slider reveal" data-anim="up" id="slider">
+          <div class="slider__track" data-list="testimonials">
+            <template>
+              <div class="slide">
+                <div class="quote-mark">“</div>
+                <p data-f="text"></p>
+                <div class="slide__author"><span class="avatar" data-f-var="bg:color" data-f="initial"></span><div><b data-f="name"></b><small data-f="relation"></small></div></div>
+              </div>
+            </template>
+          </div>
+          <div class="slider__dots" id="sliderDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ নোটিশ বোর্ড ============ -->
+    <section class="section notice">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="home.noticeHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="home.noticeHead.title"></h2>
+          <div class="wave-line"></div>
+        </div>
+        <div class="notice__grid" data-list="notices">
+          <template>
+            <article class="notice-card reveal" data-anim="up">
+              <span class="pin">📌</span>
+              <div class="notice-card__date"><b data-f="date"></b><small data-f="month"></small></div>
+              <div><h3 data-f="title"></h3><p data-f="text"></p></div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ভর্তির আহ্বান ============ -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta__box reveal" data-anim="zoom" data-decor="lanterns stars">
+          <h2 data-text="home.cta.title"></h2>
+          <p data-text="home.cta.text"></p>
+          <div class="cta__btns">
+            <a class="btn btn--orange" data-attr="href:home.cta.button1.link" data-text="home.cta.button1.label"></a>
+            <a class="btn btn--light" data-attr="href:home.cta.button2.link" data-text="home.cta.button2.label"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ফুটার এখানে নিজে থেকে বসবে -->
+  <div id="site-footer"></div>
+
+  <script src="content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শিক্ষকমণ্ডলী – দ্যা হলি কুরআন মডেল মাদরাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
+</head>
+<body data-page="teachersPage">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ============ ব্যানার ============ -->
+    <section class="page-banner" data-decor="lanterns stars letters clouds">
+      <div class="container">
+        <h1 class="reveal" data-anim="up" data-text="teachersPage.banner.title"></h1>
+        <p class="reveal" data-anim="up" data-delay="100" data-text="teachersPage.banner.text"></p>
+        <ul class="breadcrumb reveal" data-anim="up" data-delay="200"><li><a href="index.html">হোম</a></li><li data-text="teachersPage.banner.title"></li></ul>
+      </div>
+      <div data-decor="clouddivider"></div>
+    </section>
+
+    <!-- ============ সব শিক্ষক ============
+         শিক্ষকদের তথ্য content.js এর teachers তালিকা থেকে আসে
+         (অথবা Google Sheet থেকে, যদি settings.teachersSheetCsvUrl দেওয়া থাকে) -->
+    <section class="section" data-decor="geo">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="teachersPage.head.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="teachersPage.head.title"></h2>
+          <p class="reveal" data-anim="up" data-delay="150" data-text="teachersPage.head.text"></p>
+        </div>
+        <div class="t-filters filters" data-teacher-filters></div>
+        <div class="teachers__grid" data-teachers></div>
+      </div>
+    </section>
+
+    <section class="skyline" data-skyline aria-hidden="true"></section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta__box reveal" data-anim="zoom" data-decor="lanterns stars">
+          <h2 data-text="home.cta.title"></h2>
+          <p data-text="home.cta.text"></p>
+          <div class="cta__btns">
+            <a class="btn btn--orange" data-attr="href:home.cta.button1.link" data-text="home.cta.button1.label"></a>
+            <a class="btn btn--light" data-attr="href:home.cta.button2.link" data-text="home.cta.button2.label"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

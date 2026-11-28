@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমাদের পরিচিতি – দ্যা হলি কুরআন মডেল মাদরাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ============ ব্যানার ============ -->
+    <section class="page-banner" data-decor="lanterns stars letters clouds">
+      <div class="container">
+        <h1 class="reveal" data-anim="up" data-text="about.banner.title"></h1>
+        <p class="reveal" data-anim="up" data-delay="100" data-text="about.banner.text"></p>
+        <ul class="breadcrumb reveal" data-anim="up" data-delay="200"><li><a href="index.html">হোম</a></li><li data-text="about.banner.title"></li></ul>
+      </div>
+      <div data-decor="clouddivider"></div>
+    </section>
+
+    <!-- ============ ইতিহাস ============ -->
+    <section class="section about" data-decor="rocket">
+      <div class="container about__inner">
+        <div class="about__visual reveal" data-anim="left">
+          <svg class="blob-star" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 61,27 88,16 75,42 98,58 70,63 72,92 50,74 28,92 30,63 2,58 25,42 12,16 39,27" fill="#a9d3dc"/><circle cx="50" cy="50" r="12" fill="#fff" opacity=".6"/></svg>
+          <span class="blob-dot d1"></span><span class="blob-dot d2"></span>
+          <svg class="blob-frame__outline" viewBox="0 0 100 100" aria-hidden="true"><path d="M50,14 C62,3 86,0 95,20 C103,38 92,55 83,70 C72,90 60,100 42,98 C20,96 2,82 2,58 C2,36 12,15 30,11 C40,9 45,17 50,14Z" fill="none" stroke="#d4891a" stroke-width="5" stroke-linejoin="round"/></svg>
+          <div class="blob-frame__img" data-img="about.intro.image1" data-art="library" aria-label="লাইব্রেরি"></div>
+        </div>
+        <div class="about__content">
+          <span class="tag reveal" data-anim="up" data-text="about.intro.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="about.intro.title"></h2>
+          <p class="reveal" data-anim="up" data-delay="200" data-text="about.intro.text"></p>
+          <ul class="checklist reveal" data-anim="up" data-delay="300" data-list="about.intro.points"><template><li data-f="."></li></template></ul>
+          <a href="contact.html" class="btn btn--pink reveal" data-anim="up" data-delay="400">যোগাযোগ করুন</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ লক্ষ্য, স্বপ্ন, মূল্যবোধ ============ -->
+    <section class="section">
+      <div class="container mv__grid" data-list="about.mission">
+        <template>
+          <div class="mv-card reveal" data-anim="up" data-f-var="c:color">
+            <div class="mv-card__icon" data-f="icon"></div>
+            <h3 data-f="title"></h3>
+            <p data-f="text"></p>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ অধ্যক্ষের বাণী ============ -->
+    <section class="section principal" data-decor="geo">
+      <div class="container">
+        <div class="principal__box reveal" data-anim="zoom">
+          <div class="quote-mark">“</div>
+          <span class="tag" data-text="about.principal.tag"></span>
+          <p data-text="about.principal.message"></p>
+          <div class="principal__name" data-text="about.principal.name"></div>
+          <div class="principal__role" data-text="about.principal.role"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ কেন আমরা ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="about.whyHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="about.whyHead.title"></h2>
+          <div class="wave-line"></div>
+        </div>
+        <div class="why__grid" data-list="about.why">
+          <template>
+            <div class="fac-item reveal" data-anim="up" data-f-var="c:color">
+              <div class="fac-item__icon" data-f="icon"></div>
+              <div><h3 data-f="title"></h3><p data-f="text"></p></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ পথচলা ============ -->
+    <section class="section" style="background:var(--cream-2)">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="about.timelineHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="about.timelineHead.title"></h2>
+        </div>
+        <div class="timeline" data-list="about.timeline">
+          <template>
+            <div class="tl-item reveal" data-anim="up">
+              <span class="tl-item__year" data-f="year"></span>
+              <h3 data-f="title"></h3>
+              <p data-f="text"></p>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ পরিসংখ্যান ============ -->
+    <section class="stats" data-decor="letters stars">
+      <div class="container stats__grid" data-list="home.stats">
+        <template>
+          <div class="stat reveal" data-anim="zoom">
+            <div class="stat__icon" data-f="icon"></div>
+            <b><span class="counter" data-f="number"></span><span data-f="suffix"></span></b>
+            <span data-f="label"></span>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ শিক্ষক ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="about.teachersHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="about.teachersHead.title"></h2>
+        </div>
+        <div class="teachers__grid" data-teachers data-limit="4"></div>
+        <div style="text-align:center;margin-top:44px"><a href="teachers.html" class="btn btn--orange">সব শিক্ষক দেখুন</a></div>
+      </div>
+    </section>
+
+    <section class="skyline" data-skyline aria-hidden="true"></section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

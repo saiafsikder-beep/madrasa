@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>গ্যালারি – দ্যা হলি কুরআন মডেল মাদরাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
+</head>
+<body data-page="galleryPage">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner" data-decor="lanterns stars letters clouds">
+      <div class="container">
+        <h1 class="reveal" data-anim="up" data-text="galleryPage.banner.title"></h1>
+        <p class="reveal" data-anim="up" data-delay="100" data-text="galleryPage.banner.text"></p>
+        <ul class="breadcrumb reveal" data-anim="up" data-delay="200"><li><a href="index.html">হোম</a></li><li data-text="galleryPage.banner.title"></li></ul>
+      </div>
+      <div data-decor="clouddivider"></div>
+    </section>
+
+    <!-- ছবিগুলো content.js এর gallery তালিকা থেকে আসে -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="galleryPage.head.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="galleryPage.head.title"></h2>
+          <div class="wave-line"></div>
+        </div>
+        <div class="filters" data-list="galleryPage.filters">
+          <template><button class="filter-btn" type="button" data-f-data="filter:key" data-f="label"></button></template>
+        </div>
+        <div class="gallery-grid" data-list="gallery">
+          <template>
+            <div class="g-item" data-f-data="cat:category" data-f-class="size">
+              <div class="g-item__art" data-f-var="bg:color" data-f-img="image"></div>
+              <div class="g-item__overlay"><h4 data-f="title"></h4><span data-f="sub"></span></div>
+              <span class="g-item__zoom">⤢</span>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ভিডিও গ্যালারি: content.js এর videos তালিকা থেকে আসে (ফেসবুক বা ইউটিউব) -->
+    <section class="section v-gallery" id="videos" data-decor="geo">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag reveal" data-anim="up" data-text="galleryPage.videosHead.tag"></span>
+          <h2 class="reveal" data-anim="up" data-delay="100" data-text="galleryPage.videosHead.title"></h2>
+          <p class="reveal" data-anim="up" data-delay="150" data-text="galleryPage.videosHead.text"></p>
+          <div class="wave-line"></div>
+        </div>
+        <div class="v-grid" data-video-list></div>
+      </div>
+    </section>
+
+    <section class="skyline" data-skyline aria-hidden="true"></section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
