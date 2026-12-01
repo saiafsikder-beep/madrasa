@@ -194,9 +194,13 @@ const Content = (() => {
     name: ['name', 'নাম'], role: ['role', 'পদবি', 'পদ'], department: ['department', 'বিভাগ'],
     subjects: ['subjects', 'বিষয়'], classes: ['classes', 'ক্লাস'], qualification: ['qualification', 'যোগ্যতা', 'শিক্ষাগত যোগ্যতা'],
     experience: ['experience', 'অভিজ্ঞতা'], joined: ['joined', 'যোগদান'], about: ['about', 'পরিচিতি'],
-    photo: ['photo', 'ছবি', 'ছবির লিংক'], phone: ['phone', 'ফোন', 'মোবাইল'], initial: ['initial', 'অক্ষর']
+    photo: ['photo', 'ছবি', 'ছবির লিংক'], phone: ['phone', 'ফোন', 'মোবাইল'], initial: ['initial', 'অক্ষর'],
+    id: ['id', 'আইডি'], crop: ['crop', 'পোস্টার'], badges: ['badges', 'ব্যাজ'], institution: ['institution', 'প্রতিষ্ঠান'],
+    education: ['education', 'শিক্ষা জীবন'], skills: ['skills', 'দক্ষতা'], languages: ['languages', 'ভাষা'],
+    achievements: ['achievements', 'অর্জন'], quote: ['quote', 'বাণী'], message: ['message', 'বার্তা'],
+    whatsapp: ['whatsapp', 'হোয়াটসঅ্যাপ'], email: ['email', 'ইমেইল'], facebook: ['facebook', 'ফেসবুক']
   };
-  const LIST_COLS = ['subjects', 'classes', 'qualification'];
+  const LIST_COLS = ['subjects', 'classes', 'qualification', 'badges', 'education', 'skills', 'languages', 'achievements'];
   const loadTeachersSheet = async (url) => {
     try {
       const rows = (await fetchCSV(url)).filter((r) => r.some((c) => c.trim()));

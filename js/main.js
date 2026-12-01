@@ -282,16 +282,39 @@ const Main = (() => {
     const L = window.SITE.teachersPage || {};
     $$('[data-teachers]').forEach((wrap) => {
       const limit = parseInt(wrap.dataset.limit || 0, 10);
-      const items = limit ? list.slice(0, limit) : list;
-      const ring = `<svg class="t-card__ring" viewBox="0 0 200 200">${window.STAR8(100, 100, 98, 'none', 'stroke="#d4891a" stroke-width="2" stroke-dasharray="4 6"')}</svg>`;
-      wrap.innerHTML = items.map((t, i) => `
-        <article class="t-card reveal" data-anim="up" data-delay="${(i % 4) * 120}" data-index="${list.indexOf(t)}" data-dept="${esc(t.department)}" tabindex="0">
-          <div class="t-card__photo">${ring}<div class="t-card__photo-in">${teacherPhoto(t)}</div></div>
-          <h3>${esc(t.name)}</h3>
-          <span class="t-card__role">${esc(t.role)}</span>
-          <div class="t-card__chips"><span class="chip chip--gold">${esc(t.department)}</span></div>
-          <button class="btn btn--pink btn--sm" type="button">${esc(L.viewProfile || 'প্রোফাইল দেখুন')}</button>
-        </article>`).join('');
+      const exclude = wrap.dataset.exclude;
+      const plain = wrap.hasAttribute('data-plain');
+      let items = exclude ? list.filter((t) => t.id !== exclude) : list;
+      items = limit ? items.slice(0, limit) : items;
+      const view = esc(L.viewProfile || 'প্রোফাইল দেখুন');
+      const qual = (t) => (t.qualification || []).join(', ');
+      // প্রথম জন বড় কার্ডে (প্রধান), বাকিরা সাধারণ কার্ডে
+      wrap.innerHTML = items.map((t, i) => (i === 0 && !plain ? `
+        <article class="t-card t-feature reveal" data-anim="up" data-index="${list.indexOf(t)}" data-dept="${esc(t.department)}" tabindex="0">
+          <div class="t-feature__photo">${teacherPhoto(t)}</div>
+          <div class="t-feature__body">
+            <div class="chips"><span class="chip chip--dark">${esc(t.role)}</span>${t.department ? `<span class="chip chip--gold">${esc(t.department)}</span>` : ''}</div>
+            <h3>${esc(t.name)}</h3>
+            <span class="t-feature__role">${esc(t.role)}</span>
+            ${qual(t) ? `<p class="t-feature__qual">🎓 <span>${esc(qual(t))}</span></p>` : ''}
+            <div class="t-feature__foot">
+              <span>${t.phone ? `📞 <b>${esc(t.phone)}</b>` : `<b>${esc(t.department || '')}</b>`}</span>
+              <span class="btn btn--pink btn--sm">${view} →</span>
+            </div>
+          </div>
+        </article>` : `
+        <article class="t-card reveal" data-anim="up" data-delay="${(i % 3) * 120}" data-index="${list.indexOf(t)}" data-dept="${esc(t.department)}" tabindex="0">
+          <div class="t-card__top">
+            <div class="t-card__thumb">${teacherPhoto(t)}</div>
+            <div>
+              ${t.department ? `<span class="chip chip--gold">${esc(t.department)}</span>` : ''}
+              <h3>${esc(t.name)}</h3>
+              <span class="t-card__role">${esc(t.role)}</span>
+            </div>
+          </div>
+          ${qual(t) ? `<p class="t-card__qual">🎓 ${esc(qual(t))}</p>` : ''}
+          <div class="t-card__foot"><span>${t.phone ? `📞 ${esc(t.phone)}` : ''}</span><span class="go">${view} →</span></div>
+        </article>`)).join('');
     });
 
     // বিভাগ অনুযায়ী ছাঁকনি
@@ -354,12 +377,13 @@ const Main = (() => {
     };
     const close = () => { modal.classList.remove('show'); document.body.style.overflow = ''; };
     document.addEventListener('click', (e) => {
+      // কার্ডে ক্লিক করলে শিক্ষকের আলাদা প্রোফাইল পেজ খোলে
       const card = e.target.closest('.t-card');
-      if (card) return open(parseInt(card.dataset.index, 10));
+      if (card) { const t = list[parseInt(card.dataset.index, 10)]; location.href = 'teacher.html?t=' + encodeURIComponent(t.id || card.dataset.index); return; }
       const b = e.target.closest('[data-p]');
       if (b) { if (b.dataset.p === 'close') close(); else open(cur + (b.dataset.p === 'next' ? 1 : -1)); }
     });
-    $$('.t-card').forEach((c) => c.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(parseInt(c.dataset.index, 10)); }));
+    $$('.t-card').forEach((c) => c.addEventListener('keydown', (e) => { if (e.key === 'Enter') c.click(); }));
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     // সরাসরি লিংক: teachers.html#t-1 খুললে প্রথম শিক্ষকের প্রোফাইল খুলবে
     const m = location.hash.match(/^#t-(\d+)$/);
@@ -507,8 +531,73 @@ const Main = (() => {
     });
   };
 
+  /* ================================================================
+     শিক্ষকের আলাদা প্রোফাইল পেজ (teacher.html?t=id)
+     ================================================================ */
+  const teacherProfile = () => {
+    const root = $('#teacher-profile');
+    if (!root) return;
+    const list = window.SITE.teachers || [];
+    const L = window.SITE.teachersPage || {};
+    const P = L.profile || {};
+    const key = new URLSearchParams(location.search).get('t') || '';
+    let idx = list.findIndex((t) => t.id === key);
+    if (idx < 0 && /^\d+$/.test(key)) idx = parseInt(key, 10);
+    if (idx < 0 || !list[idx]) idx = 0;
+    const t = list[idx];
+    if (!t) return;
+    document.title = `${t.name} – ${window.SITE.site.fullName}`;
+    const arr = (x) => (Array.isArray(x) ? x.filter(Boolean) : (x ? [x] : []));
+    const chips = (x, cls = '') => arr(x).map((c) => `<span class="chip ${cls}">${esc(c)}</span>`).join('');
+    const card = (title, icon, body, n) => (body ? `<div class="tp-box reveal" data-anim="up" data-delay="${n * 80}"><h3><span class="tp-box__icon">${icon}</span>${esc(title)}</h3>${body}</div>` : '');
+    let n = 0;
+    const edu = arr(t.education).map((e) => (typeof e === 'string' ? { degree: e } : e)).filter((e) => e.degree || e.institution);
+    const prev = list[(idx - 1 + list.length) % list.length], next = list[(idx + 1) % list.length];
+    const wa = String(t.whatsapp || '').replace(/\D/g, '');
+    const facts = [[P.experience || 'অভিজ্ঞতা', t.experience], [P.joined || 'যোগদান', t.joined], [P.department || 'বিভাগ', t.department]].filter((f) => f[1]);
+
+    root.innerHTML = `
+      <div class="tp">
+        <aside class="tp-card reveal" data-anim="up">
+          <div class="tp-card__photo">${teacherPhoto(t)}</div>
+          <div class="tp-card__body">
+            ${arr(t.badges).length ? `<div class="chips">${chips(t.badges, 'chip--dark')}</div>` : ''}
+            <h1>${esc(t.name)}</h1>
+            <div class="tp-card__role">${esc(t.role)}</div>
+            ${t.institution ? `<div class="tp-card__inst">🏛️ ${esc(t.institution)}</div>` : ''}
+            ${facts.length ? `<div class="tp-facts">${facts.map((f) => `<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')}</div>` : ''}
+            <div class="tp-contact">
+              ${t.phone ? `<a class="btn btn--pink" href="tel:${esc(String(t.phone).replace(/[^\d+০-৯]/g, '').replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)))}">📞 ${esc(t.phone)}</a>` : ''}
+              ${wa ? `<a class="btn btn--orange" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+              ${t.email ? `<a class="btn btn--light" href="mailto:${esc(t.email)}">✉️ ইমেইল</a>` : ''}
+              ${t.facebook ? `<a class="btn btn--light" href="${esc(t.facebook)}" target="_blank" rel="noopener">Facebook</a>` : ''}
+              ${!t.phone && !wa && !t.email && !t.facebook ? `<a class="btn btn--light" href="contact.html">${esc(P.contactOffice || 'অফিসে যোগাযোগ করুন')}</a>` : ''}
+            </div>
+          </div>
+        </aside>
+        <div class="tp-main">
+          ${t.quote ? `<blockquote class="tp-quote reveal" data-anim="up">“${esc(t.quote)}”</blockquote>` : ''}
+          ${card(P.about || 'পরিচিতি', '👤', t.about ? `<p>${esc(t.about)}</p>` : '', n++)}
+          ${card(P.qualification || 'শিক্ষাগত যোগ্যতা', '🎓', arr(t.qualification).length ? `<ul class="tp-list">${arr(t.qualification).map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : '', n++)}
+          ${card(P.education || 'শিক্ষা জীবন', '📜', edu.length ? `<ul class="tp-timeline">${edu.map((e) => `<li><b>${esc(e.degree || '')}</b>${e.institution ? `<span>${esc(e.institution)}</span>` : ''}${e.year ? `<em>${esc(e.year)}</em>` : ''}</li>`).join('')}</ul>` : '', n++)}
+          ${card(P.subjects || 'যেসব বিষয় পড়ান', '📖', arr(t.subjects).length ? `<div class="chips">${chips(t.subjects)}</div>` : '', n++)}
+          ${card(P.classes || 'যেসব ক্লাসে পড়ান', '🏫', arr(t.classes).length ? `<div class="chips">${chips(t.classes, 'chip--gold')}</div>` : '', n++)}
+          ${card(P.skills || 'বিশেষ দক্ষতা', '⭐', arr(t.skills).length ? `<div class="chips">${chips(t.skills)}</div>` : '', n++)}
+          ${card(P.languages || 'ভাষা', '🌐', arr(t.languages).length ? `<div class="chips">${chips(t.languages, 'chip--gold')}</div>` : '', n++)}
+          ${card(P.achievements || 'অর্জন ও সম্মাননা', '🏆', arr(t.achievements).length ? `<ul class="tp-list tp-list--award">${arr(t.achievements).map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : '', n++)}
+          ${card(P.message || 'অভিভাবকদের উদ্দেশে বার্তা', '💬', t.message ? `<p>${esc(t.message).replace(/\n/g, '<br>')}</p>` : '', n++)}
+          <div class="tp-nav reveal" data-anim="up">
+            <a href="teacher.html?t=${encodeURIComponent(prev.id || '')}"><small>← ${esc(P.prev || 'আগের শিক্ষক')}</small><b>${esc(prev.name)}</b></a>
+            <a href="teacher.html?t=${encodeURIComponent(next.id || '')}" class="next"><small>${esc(P.next || 'পরের শিক্ষক')} →</small><b>${esc(next.name)}</b></a>
+          </div>
+        </div>
+      </div>`;
+    $$('[data-teacher-name]').forEach((el) => { el.textContent = t.name; });
+    $$('[data-teachers][data-exclude-current]').forEach((w) => { w.dataset.exclude = t.id || ''; });
+  };
+
   const init = () => {
-    preloader(); popup(); header(); marquee(); teachers();
+    preloader(); popup(); header(); marquee(); teacherProfile(); teachers();
     reveal(); counters(); slider(); video(); accordion(); gallery(); contactForm(); prayerTimes(); parallax(); sparks();
   };
 

@@ -115,7 +115,7 @@ window.SITE = {
       text: "মক্তব ও হিফজুল কুরআনের পাশাপাশি প্লে থেকে ৫ম শ্রেণি পর্যন্ত বাংলা ও এরাবিক ভার্সনে আধুনিক শিক্ষা। দক্ষ আলেম ও শিক্ষকমণ্ডলীর তত্ত্বাবধানে ঈমান, জ্ঞান ও চরিত্র গঠন।",
       button: { label: "ভর্তির তথ্য", link: "classes.html" },
       videoButton: "ভিডিও দেখুন",
-      image: "",
+      image: "https://images.unsplash.com/photo-1596125160970-6f02eeba00d3?auto=format&fit=crop&w=1200&q=80",
       badge1: { icon: "🕌", number: "২০২৭", text: "প্রতিষ্ঠাকাল" },
       badge2: { icon: "📢", number: "ভর্তি চলছে", text: "আসন সীমিত" }
     },
@@ -135,7 +135,7 @@ window.SITE = {
         "অভিভাবকদের সাথে নিয়মিত যোগাযোগ"
       ],
       button: { label: "আরও জানুন", link: "about.html" },
-      image1: "",
+      image1: "https://images.unsplash.com/photo-1590075865003-e48277faa558?auto=format&fit=crop&w=1200&q=80",
       image2: "",
       years: "২০২৭",
       yearsText: "প্রতিষ্ঠা সাল"
@@ -152,10 +152,10 @@ window.SITE = {
       tag: "আমাদের বিভাগসমূহ",
       title: "শিক্ষার {বিভাগসমূহ}",
       items: [
-        { art: "quran", image: "", title: "হিফয বিভাগ", text: "তাজবিদসহ সম্পূর্ণ কুরআন মুখস্থ ও হিফজুল কুরআন রিভিশন।", button: "বিস্তারিত" },
-        { art: "rehal", image: "", title: "মক্তব বিভাগ", text: "আরবি হরফ, কায়দা ও দেখে দেখে শুদ্ধ তিলাওয়াত শেখা।", button: "বিস্তারিত" },
-        { art: "letters", image: "", title: "আরবি বিভাগ", text: "আরবি ভাষা, ইসলামিক স্টাডিজ, তাফসির ও সিরাত।", button: "বিস্তারিত" },
-        { art: "classroom", image: "", title: "জেনারেল বিভাগ", text: "প্লে থেকে ৫ম শ্রেণি, বাংলা ও এরাবিক ভার্সন।", button: "বিস্তারিত" }
+        { art: "quran", image: "https://images.unsplash.com/photo-1580220810949-e7ddee6a4954?auto=format&fit=crop&w=1200&q=80", title: "হিফয বিভাগ", text: "তাজবিদসহ সম্পূর্ণ কুরআন মুখস্থ ও হিফজুল কুরআন রিভিশন।", button: "বিস্তারিত" },
+        { art: "rehal", image: "https://images.unsplash.com/photo-1616422840391-fa670d4b2ae7?auto=format&fit=crop&w=1200&q=80", title: "মক্তব বিভাগ", text: "আরবি হরফ, কায়দা ও দেখে দেখে শুদ্ধ তিলাওয়াত শেখা।", button: "বিস্তারিত" },
+        { art: "letters", image: "https://images.unsplash.com/photo-1665306376180-3349308d5a38?auto=format&fit=crop&w=1200&q=80", title: "আরবি বিভাগ", text: "আরবি ভাষা, ইসলামিক স্টাডিজ, তাফসির ও সিরাত।", button: "বিস্তারিত" },
+        { art: "classroom", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80", title: "জেনারেল বিভাগ", text: "প্লে থেকে ৫ম শ্রেণি, বাংলা ও এরাবিক ভার্সন।", button: "বিস্তারিত" }
       ]
     },
     // suffix = সংখ্যার পরে যা বসবে (যেমন + বা টি)
@@ -221,7 +221,7 @@ window.SITE = {
         "আদব-আখলাক ও চরিত্র গঠনে বিশেষ যত্ন",
         "নিয়মিত মূল্যায়ন ও অভিভাবক সভা"
       ],
-      image1: "",
+      image1: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=1200&q=80",
       image2: ""
     },
     mission: [
@@ -303,6 +303,14 @@ window.SITE = {
     head: { tag: "শিক্ষক পরিচিতি", title: "যাঁদের হাতে আপনার সন্তানের [শিক্ষা]", text: "যেকোনো শিক্ষকের কার্ডে ক্লিক করে পূর্ণ প্রোফাইল দেখুন।" },
     allLabel: "সবাই",
     viewProfile: "প্রোফাইল দেখুন",
+    // শিক্ষকের আলাদা প্রোফাইল পেজের শিরোনামগুলো
+    profile: {
+      about: "পরিচিতি", qualification: "শিক্ষাগত যোগ্যতা", education: "শিক্ষা জীবন",
+      subjects: "যেসব বিষয় পড়ান", classes: "যেসব ক্লাসে পড়ান", skills: "বিশেষ দক্ষতা",
+      languages: "ভাষা", achievements: "অর্জন ও সম্মাননা", message: "অভিভাবকদের উদ্দেশে বার্তা",
+      experience: "অভিজ্ঞতা", joined: "যোগদান", department: "বিভাগ",
+      contactOffice: "অফিসে যোগাযোগ করুন", prev: "আগের শিক্ষক", next: "পরের শিক্ষক"
+    },
     labels: {
       department: "বিভাগ",
       subjects: "যেসব বিষয় পড়ান",
@@ -397,109 +405,185 @@ window.SITE = {
   ],
 
   /* ---------------- শিক্ষকদের তালিকা ----------------
-     নতুন শিক্ষক যোগ করার নিয়ম:
-     ১. শিক্ষকের ছবি images/teachers ফোল্ডারে আপলোড করুন (যেমন: images/teachers/abu-bakr.jpg)
-     ২. নিচের যেকোনো একটা { ... } অংশ কপি করে শেষে বসান, তথ্য বদলে দিন
-     ৩. photo ঘরে ছবির ঠিকানা লিখুন। শেষে .jpg/.png/.webp না লিখলেও চলবে, সাইট নিজে খুঁজে নেবে।
-        Google Drive লিংকও দেওয়া যায়।
-        crop: "poster" লিখলে পুরো 'শিক্ষক পরিচিতি' পোস্টার থেকে শুধু ছবির অংশটা কেটে দেখাবে।
-        শুধু ছবি (পোস্টার নয়) দিলে crop: "" লিখুন।
-     ৪. photo ফাঁকা রাখলে নামের প্রথম অক্ষর (initial) সুন্দর নকশায় দেখাবে
-     ৫. subjects (বিষয়), classes (ক্লাস), experience (অভিজ্ঞতা), joined (যোগদান), about (পরিচিতি)
-        জানা থাকলে লিখুন। ফাঁকা থাকলে প্রোফাইলে দেখাবে না।
-     department: শিক্ষক পেজে এই নাম দিয়ে বিভাগ অনুযায়ী আলাদা করা যায়
+     প্রত্যেক শিক্ষকের জন্য আলাদা প্রোফাইল পেজ নিজে থেকে তৈরি হয় (teacher.html?t=id)।
+     যে ঘর ফাঁকা ( "" বা [] ) থাকবে, সেটা প্রোফাইলে দেখাবে না। তাই যত তথ্য দেবেন, প্রোফাইল তত সমৃদ্ধ হবে।
+
+     ঘরগুলোর অর্থ:
+       id            প্রোফাইলের ঠিকানা (ইংরেজিতে, ফাঁকা জায়গা ছাড়া), যেমন "abu-bakr"
+       photo         ছবির ঠিকানা (images/teachers/... বা Google Drive লিংক)
+       crop          "poster" = 'শিক্ষক পরিচিতি' পোস্টার থেকে ছবি কেটে নেবে, শুধু ছবি হলে ""
+       initial       ছবি না থাকলে নামের যে অক্ষর দেখাবে
+       name, role    নাম ও পদবি
+       department    বিভাগ (শিক্ষক পেজে এই নাম দিয়ে আলাদা করা যায়)
+       badges        ছোট ব্যাজ, যেমন ["সক্রিয় শিক্ষক", "সনদপ্রাপ্ত", "হাফেজে কুরআন"]
+       institution   যে প্রতিষ্ঠান থেকে পড়াশোনা (ছোট লেবেলে দেখায়)
+       qualification শিক্ষাগত যোগ্যতা (তালিকা)
+       education     শিক্ষা জীবন: [{ degree: "ডিগ্রি", institution: "প্রতিষ্ঠান", year: "সাল" }]
+       experience    অভিজ্ঞতা, যেমন "৮ বছর"
+       joined        যোগদানের সাল
+       subjects      যেসব বিষয় পড়ান
+       classes       যেসব ক্লাসে পড়ান
+       skills        বিশেষ দক্ষতা
+       languages     যেসব ভাষা জানেন
+       achievements  অর্জন ও সম্মাননা
+       about         পরিচিতি (কয়েক লাইন)
+       quote         একটি বাণী বা উক্তি
+       message       অভিভাবকদের উদ্দেশে বার্তা (লম্বা লেখা)
+       phone, whatsapp, email, facebook   যোগাযোগ (যা দিতে চান)
+
+     নতুন শিক্ষক যোগ করতে: একজনের পুরো { ... } অংশ কপি করে শেষে বসান, তথ্য বদলে দিন।
+     তালিকায় যে আগে আছেন, ওয়েবসাইটেও তিনি আগে দেখাবেন। প্রথম জন বড় কার্ডে দেখাবেন।
   */
-  // তালিকায় যে আগে আছেন, ওয়েবসাইটেও তিনি আগে দেখাবেন (পদবি অনুযায়ী সাজানো)
   teachers: [
     {
-      photo: "images/teachers/abu-bakr.webp", crop: "poster", initial: "আ",
-      name: "মুফতি আবু বকর সিদ্দিক",
-      role: "পরিচালক (আরবি বিভাগ)",
-      department: "আরবি বিভাগ",
-      qualification: ["তাকমীল", "তাখাসসুস ফিল ইফতা"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: "০১৬২৯-৬০৫৯২০"
-    },
-    {
+      id: "hasanuzzaman",
       photo: "images/teachers/hasanuzzaman.webp", crop: "poster", initial: "হা",
       name: "মাওলানা হাসানুজ্জামান",
       role: "উপপরিচালক ও সার্বিক ব্যবস্থাপক",
       department: "ব্যবস্থাপনা",
+      badges: ["উপপরিচালক"],
+      institution: "",
       qualification: ["তাকমিল", "তাখাসসুস ফিত তাজউদ"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: ""
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "", whatsapp: "", email: "", facebook: ""
     },
     {
+      id: "abu-bakr",
+      photo: "images/teachers/abu-bakr.webp", crop: "poster", initial: "আ",
+      name: "মুফতি আবু বকর সিদ্দিক",
+      role: "পরিচালক (আরবি বিভাগ)",
+      department: "আরবি বিভাগ",
+      badges: ["পরিচালক", "মুফতি"],
+      institution: "",
+      qualification: ["তাকমীল", "তাখাসসুস ফিল ইফতা"],
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "০১৬২৯-৬০৫৯২০", whatsapp: "8801629605920", email: "", facebook: ""
+    },
+    {
+      id: "abdullah-jahangir",
       photo: "images/teachers/abdullah-jahangir.webp", crop: "poster", initial: "আ",
       name: "ক্বারী আব্দুল্লাহ জাহাঙ্গীর",
       role: "পরিচালক (হিফয বিভাগ)",
       department: "হিফয বিভাগ",
+      badges: ["পরিচালক", "হাফেজে কুরআন", "ক্বারী"],
+      institution: "",
       qualification: ["তাকমিল", "তাখাসসুস ফিত তাজউদ ওয়াল ক্বিরাআহ্"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: "০১৬১১-১৬০৫৮৯"
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "০১৬১১-১৬০৫৮৯", whatsapp: "8801611160589", email: "", facebook: ""
     },
     {
+      id: "maidul",
       photo: "images/teachers/maidul.webp", crop: "poster", initial: "মা",
       name: "মোঃ মাইদুল ইসলাম রাজু",
       role: "পরিচালক (জেনারেল বিভাগ)",
       department: "জেনারেল বিভাগ",
+      badges: ["পরিচালক"],
+      institution: "",
       qualification: ["অনার্স ও মাস্টার্স (পদার্থবিজ্ঞান)"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: "০১৭২৫-৫৫১৫৯৭"
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "০১৭২৫-৫৫১৫৯৭", whatsapp: "8801725551597", email: "", facebook: ""
     },
     {
+      id: "asaduzzaman",
       photo: "images/teachers/asaduzzaman.webp", crop: "poster", initial: "আ",
       name: "আসাদুজ্জামান আশিক",
       role: "পরিচালক (স্বাস্থ্য ও নিরাপত্তা বিভাগ)",
       department: "স্বাস্থ্য ও নিরাপত্তা বিভাগ",
+      badges: ["পরিচালক"],
+      institution: "",
       qualification: ["ডিপ্লোমা ইন মেডিকেল অ্যাসিস্ট্যান্ট"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: ""
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "", whatsapp: "", email: "", facebook: ""
     },
     {
+      id: "israfil",
       photo: "images/teachers/israfil.webp", crop: "poster", initial: "ই",
       name: "মুফতি ইসরাফিল হোসাইন আজাদী",
       role: "আরবি শিক্ষক",
       department: "আরবি বিভাগ",
+      badges: ["মুফতি"],
+      institution: "",
       qualification: ["তাকমিল", "তাখাসসুস ফিল ইফতা"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: ""
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "", whatsapp: "", email: "", facebook: ""
     },
     {
+      id: "sohel",
       photo: "images/teachers/sohel.webp", crop: "poster", initial: "সো",
       name: "মোঃ সোহেল রানা",
       role: "শিক্ষক",
       department: "শিক্ষক-শিক্ষিকা",
+      badges: [],
+      institution: "",
       qualification: ["অনার্স ও মাস্টার্স (ইংরেজি)"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: ""
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "", whatsapp: "", email: "", facebook: ""
     },
     {
+      id: "nusrat",
       photo: "images/teachers/nusrat.webp", crop: "poster", initial: "নু",
       name: "আলেমা নুসরাত জাহান",
       role: "শিক্ষিকা",
       department: "শিক্ষক-শিক্ষিকা",
+      badges: ["আলেমা"],
+      institution: "",
       qualification: ["তাকমিল ফিল হাদিস"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: ""
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "", whatsapp: "", email: "", facebook: ""
     },
     {
+      id: "sabina",
       photo: "images/teachers/sabina.webp", crop: "poster", initial: "সা",
       name: "মোসাঃ সাবিনা ইয়াসমিন",
       role: "শিক্ষিকা",
       department: "শিক্ষক-শিক্ষিকা",
+      badges: [],
+      institution: "",
       qualification: ["অনার্স ও মাস্টার্স (ইংরেজি)"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: ""
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "", whatsapp: "", email: "", facebook: ""
     },
     {
+      id: "salma",
       photo: "images/teachers/salma.webp", crop: "poster", initial: "সা",
       name: "মোসাঃ সালমা আক্তার",
       role: "শিক্ষিকা",
       department: "শিক্ষক-শিক্ষিকা",
+      badges: [],
+      institution: "",
       qualification: ["বি এ / ডিগ্রি (মানবিক)"],
-      subjects: [], classes: [], experience: "", joined: "", about: "",
-      phone: ""
+      education: [],
+      experience: "", joined: "",
+      subjects: [], classes: [], skills: [], languages: [], achievements: [],
+      about: "", quote: "", message: "",
+      phone: "", whatsapp: "", email: "", facebook: ""
     }
   ],
 
@@ -522,6 +606,8 @@ window.SITE = {
      - ইউটিউব: ভিডিওর লিংক কপি করে url এ বসান (যেমন https://youtu.be/xxxx)
      - ফেসবুক: ভিডিওর লিংক কপি করুন, অথবা ভিডিওর ... মেনু → Embed → কোড কপি করে পুরোটা url এ বসান
      - কোডের ভেতরে " চিহ্ন থাকলে পুরো কোডটা ` ` (ব্যাকটিক) চিহ্নের ভেতরে রাখুন, যেমন: url: `<iframe src="..."></iframe>`
+     - নিজের ভিডিও ফাইল: videos ফোল্ডারে .mp4 ফাইল রেখে লিখুন url: "videos/ফাইলের-নাম.mp4"
+       (এটা কোনো ব্রাউজারে কখনো আটকায় না। ফাইল ২৫ MB এর কম হলে GitHub এ সহজে আপলোড হয়)
      নতুন ভিডিও যোগ করতে একটা { ... } লাইন কপি করে নিচে বসান
   */
   videos: [

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শিক্ষক প্রোফাইল – দ্যা হলি কুরআন মডেল মাদরাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/clean.css" />
+  <link rel="icon" href="images/logo.webp" type="image/webp" />
+</head>
+<body data-page="teachersPage">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- পথনির্দেশ -->
+    <section class="tp-top">
+      <div class="container">
+        <ul class="breadcrumb"><li><a href="index.html">হোম</a></li><li><a href="teachers.html">শিক্ষকমণ্ডলী</a></li><li data-teacher-name></li></ul>
+      </div>
+    </section>
+
+    <!-- শিক্ষকের প্রোফাইল: content.js এর teachers তালিকা থেকে নিজে তৈরি হয় -->
+    <section class="section tp-section">
+      <div class="container" id="teacher-profile"></div>
+    </section>
+
+    <!-- অন্যান্য শিক্ষক -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">শিক্ষকমণ্ডলী</span>
+          <h2>অন্যান্য <span class="hl-pink">শিক্ষকবৃন্দ</span></h2>
+        </div>
+        <div class="teachers__grid" data-teachers data-plain data-exclude-current data-limit="3"></div>
+        <div style="text-align:center;margin-top:36px"><a href="teachers.html" class="btn btn--pink">সব শিক্ষক দেখুন</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
